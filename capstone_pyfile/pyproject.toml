@@ -1,0 +1,13 @@
+[project]
+name = "healthbot"
+version = "0.1.0"
+description = "HealthBot: LangGraph health information assistant with Tavily search and comprehension quiz"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=0.3",
+    "langchain-google-genai",
+    "langgraph",
+    "tavily-python",
+    "python-dotenv",
+]
