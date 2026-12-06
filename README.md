@@ -167,28 +167,10 @@ Thank you for using HealthBot. Stay healthy!
 
 ---
 
-## Requirements checklist
-
-| Requirement | Where it is met |
-|-------------|-----------------|
-| API keys loaded correctly | `config.env` loaded via `python-dotenv`; missing keys cause a clear exit message |
-| Successful Tavily and LLM calls | `search_topic` (Tavily), `summarize` / `generate_quiz` / `grade_answer` (Gemini) |
-| Search results received and summarized with a well-written, source-only prompt | `search_topic`, `summarize` |
-| 3-4 paragraph summary | Specified in the `summarize` prompt |
-| Quiz question from the summary only, answerable from the summary | `generate_quiz` prompt |
-| Grade (A to F) with justification and citations, from the summary only | `grade_answer` prompt |
-| State class with fields updated by nodes and read by later nodes | `State` and node return values |
-| Single-responsibility nodes updating state | All nodes in `healthbot_app.py` |
-| Edges give a sequential workflow with restart/exit | Main graph, subgraphs, `repeat_router` |
-| Full workflow works end to end | Topic, summary, optional quiz, grade, repeat or exit |
-
----
-
 ## Limitations
 
 - Summary quality depends on what the trusted domains return. Rare conditions may have no results.
 - The domain allowlist is a safety measure, not a guarantee of correctness. Always verify medical information with a healthcare professional.
-- The quiz is a single question per topic by design.
 - The app is a command-line tool and handles one patient session at a time.
 
 ---
@@ -196,7 +178,6 @@ Thank you for using HealthBot. Stay healthy!
 ## Possible improvements
 
 - Show the source URLs under each summary.
-- Pass the full `messages` history into the quiz and grading prompts.
 - Add retry and error handling for API failures.
 - Offer a multi-question quiz and track scores.
 - Add a simple web or chat interface.
