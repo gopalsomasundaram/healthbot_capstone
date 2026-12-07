@@ -181,3 +181,5 @@ Thank you for using HealthBot. Stay healthy!
 - Add retry and error handling for API failures.
 - Offer a multi-question quiz and track scores.
 - Add a simple web or chat interface.
+
+## Link to public Github repository: https://github.com/gopalsomasundaram/healthbot_capstone
